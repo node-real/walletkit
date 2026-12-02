@@ -23,6 +23,7 @@ import { arbitrum, bsc, mainnet, opBNB, polygon } from 'viem/chains';
 import { defaultTronConfig, tronLink } from '@node-real/walletkit/tron';
 
 const queryClient = new QueryClient();
+const walletConnectProjectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID?.trim() ?? '';
 
 const config: WalletKitConfig = {
   options: {
@@ -35,7 +36,7 @@ const config: WalletKitConfig = {
   evmConfig: defaultEvmConfig({
     autoConnect: true,
     initialChainId: 1,
-    walletConnectProjectId: '518ee55b46bc23b5b496b03b1322aa13',
+    walletConnectProjectId,
     chains: [mainnet, bsc, polygon, arbitrum, opBNB] as any[],
     wallets: [
       metaMask(),

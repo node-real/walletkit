@@ -28,18 +28,18 @@ export function useWalletConnectModal() {
   return {
     isOpen,
     onOpen: async () => {
+      if (!connector) return;
+
       document.body.style.setProperty('--wcm-z-index', '2147483647');
-      const provider: any = await connector?.getProvider();
+      const provider: any = await connector.getProvider();
       provider.rpc.showQrModal = true;
-      if (connector) {
-        setIsOpen(true);
-        try {
-          await connectAsync({ connector });
-        } catch (err) {
-          log('[OpenWcModal]', err);
-        }
-        setIsOpen(false);
+      setIsOpen(true);
+      try {
+        await connectAsync({ connector });
+      } catch (err) {
+        log('[OpenWcModal]', err);
       }
+      setIsOpen(false);
     },
   };
 }

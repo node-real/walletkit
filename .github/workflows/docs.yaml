@@ -22,6 +22,8 @@ jobs:
 
       - name: Build docs
         run: pnpm build:docs
+        env:
+          VITE_WALLETCONNECT_PROJECT_ID: ${{ vars.WALLETCONNECT_PROJECT_ID }}
 
       - name: Deploy docs
         uses: JamesIves/github-pages-deploy-action@v4

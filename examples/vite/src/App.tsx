@@ -18,6 +18,7 @@ import { bsc, mainnet } from 'viem/chains';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const queryClient = new QueryClient();
+const walletConnectProjectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID?.trim() ?? '';
 
 const config: WalletKitConfig = {
   options: {
@@ -26,11 +27,7 @@ const config: WalletKitConfig = {
   evmConfig: defaultEvmConfig({
     autoConnect: true,
     initialChainId: 1,
-
-    // WalletConnect 2.0 requires a projectId which you can create quickly
-    // and easily for free over at WalletConnect Cloud https://cloud.walletconnect.com/sign-in
-    walletConnectProjectId: '518ee55b46bc23b5b496b03b1322aa13',
-
+    walletConnectProjectId,
     wallets: [binanceWallet(), metaMask(), trustWallet(), walletConnect()],
     chains: [mainnet, bsc],
   }),

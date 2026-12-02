@@ -29,6 +29,17 @@ pnpm dev
 
 In default, this will run a [test example](./packages/walletkit/__dev__) under walletkit package, you can use this example for development and debugging. Any changes in `packages/walletkit` will trigger a refresh.
 
+Set the WalletConnect project ID in the app's `.env.local` file. You can create a project in the [WalletConnect Dashboard](https://dashboard.walletconnect.com/).
+
+| App               | Local file                             | Variable                               |
+| ----------------- | -------------------------------------- | -------------------------------------- |
+| Next.js example   | `examples/nextjs/.env.local`           | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` |
+| Vite example      | `examples/vite/.env.local`             | `VITE_WALLETCONNECT_PROJECT_ID`        |
+| WalletKit dev app | `packages/walletkit/__dev__/.env.local` | `VITE_WALLETCONNECT_PROJECT_ID`        |
+| Docs playground   | `website/.env.local`                   | `VITE_WALLETCONNECT_PROJECT_ID`        |
+
+The docs deployment reads its ID from the GitHub Actions repository variable `WALLETCONNECT_PROJECT_ID`. The ID is visible to browsers, so configure the allowed origins in the WalletConnect Dashboard.
+
 ## Coding standards
 
 We use `eslint` and our code formatting rules are defined in [.eslintrc.cjs](./.eslintrc.cjs), you
