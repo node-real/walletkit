@@ -1,16 +1,19 @@
 import { WalletProps, safe, trustWallet, metaMask, walletConnect } from '@/wallets';
 
-export const getDefaultWallets = () => {
+export const getDefaultWallets = (includeWalletConnect: boolean) => {
   const shouldUseSafeConnector = !(typeof window === 'undefined') && window?.parent !== window;
 
-  let wallets: WalletProps[] = [];
+  const wallets: WalletProps[] = [];
 
   // If we're in an iframe, include the SafeConnector
   if (shouldUseSafeConnector) {
-    wallets = [...wallets, safe()];
+    wallets.push(safe());
   }
 
-  wallets = [...wallets, trustWallet(), metaMask(), walletConnect()];
+  wallets.push(trustWallet(), metaMask());
+  if (includeWalletConnect) {
+    wallets.push(walletConnect());
+  }
 
   return wallets;
 };

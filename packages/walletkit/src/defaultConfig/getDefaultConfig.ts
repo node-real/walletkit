@@ -5,7 +5,6 @@ import { infuraProvider } from 'wagmi/providers/infura';
 import { jsonRpcProvider } from 'wagmi/providers/jsonRpc';
 import { publicProvider } from 'wagmi/providers/public';
 import { WalletProps } from '../wallets/types';
-import { WALLET_CONNECT_PROJECT_ID } from '../constants/common';
 import { setGlobalData } from '../globalData';
 import { getDefaultWallets } from './getDefaultWallets';
 import { isWalletConnectConnector, walletConnect } from '@/wallets';
@@ -16,7 +15,7 @@ export interface DefaultConfigProps {
   appDescription?: string;
   appUrl?: string;
 
-  /* WC 2.0 requires a project ID (get one here: https://cloud.walletconnect.com/sign-in) */
+  /** Project ID to enable WalletConnect in the default wallet list. */
   walletConnectProjectId?: string;
   alchemyId?: string;
   infuraId?: string;
@@ -40,7 +39,7 @@ export const getDefaultConfig = (props: DefaultConfigProps) => {
     appDescription,
     appUrl,
 
-    walletConnectProjectId = WALLET_CONNECT_PROJECT_ID,
+    walletConnectProjectId,
     alchemyId,
     infuraId,
 
@@ -87,17 +86,17 @@ export const getDefaultConfig = (props: DefaultConfigProps) => {
     webSocketPublicClient: configuredWebSocketPublicClient,
   } = configureChains(chains, providers, { stallTimeout });
 
-  const wallets = customizedWallets ?? getDefaultWallets();
+  const wallets = customizedWallets ?? getDefaultWallets(Boolean(walletConnectProjectId));
   const configuredConnectors = createConnectors(wallets, configuredChains);
 
-  createGlobalWalletConnect(configuredConnectors, configuredChains);
+  createGlobalWalletConnect(configuredConnectors, configuredChains, walletConnectProjectId);
 
   return {
     autoConnect,
     connectors: configuredConnectors,
     publicClient: publicClient ?? configuredPublicClient,
     webSocketPublicClient: enableWebSocketPublicClient // Removed by default, breaks if used in Next.js – "unhandledRejection: Error: could not detect network"
-      ? webSocketPublicClient ?? configuredWebSocketPublicClient
+      ? (webSocketPublicClient ?? configuredWebSocketPublicClient)
       : undefined,
   };
 };
@@ -121,9 +120,13 @@ function createConnectors(wallets: WalletProps[], chains: Chain[]) {
 // !!! notice
 // Try to keep only one walletConnect connector in a project
 // or multiple walletConnect connectors may lead some competition issues.
-function createGlobalWalletConnect(connectors: Connector[], chains: Chain[]) {
+function createGlobalWalletConnect(
+  connectors: Connector[],
+  chains: Chain[],
+  walletConnectProjectId?: string,
+) {
   let wc = connectors.find((c) => isWalletConnectConnector(c));
-  if (!wc) {
+  if (!wc && walletConnectProjectId) {
     // for hiding in the wallet list, there is no need to mount the `_wallet`
     wc = walletConnect().createConnector(chains);
     connectors.push(wc);

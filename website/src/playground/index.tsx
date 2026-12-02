@@ -16,9 +16,12 @@ import {
 import { chains } from './chains';
 import { useColorMode } from '@node-real/uikit';
 
+const walletConnectProjectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID?.trim();
+
 const config = createConfig(
   getDefaultConfig({
     appName: 'WalletKit',
+    walletConnectProjectId,
     chains,
     autoConnect: true,
     connectors: [
@@ -29,7 +32,7 @@ const config = createConfig(
       okxWallet(),
       tokenPocket(),
       trustWallet(),
-      walletConnect(),
+      ...(walletConnectProjectId ? [walletConnect()] : []),
       // mathWallet(),
     ],
   }),

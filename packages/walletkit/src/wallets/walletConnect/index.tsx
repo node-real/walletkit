@@ -32,10 +32,11 @@ export function walletConnect(props: WalletConnectProps = {}): WalletProps {
     isInstalled: () => false,
     createConnector: (chains: Chain[]) => {
       const { walletConnectProjectId, appName, appIcon, appDescription, appUrl } = getGlobalData();
+      const projectId = connectorOptions?.projectId ?? walletConnectProjectId;
 
       const hasAllAppData = appName && appIcon && appDescription && appUrl;
 
-      if (!walletConnectProjectId) {
+      if (!projectId) {
         throw new Error('walletConnectProjectId is required.');
       }
 
@@ -44,7 +45,6 @@ export function walletConnect(props: WalletConnectProps = {}): WalletProps {
         options: {
           // https://github.com/WalletConnect/walletconnect-monorepo/issues/2830
           relayUrl: 'wss://relay.walletconnect.org',
-          projectId: walletConnectProjectId,
           metadata: hasAllAppData
             ? {
                 name: appName,
@@ -61,6 +61,7 @@ export function walletConnect(props: WalletConnectProps = {}): WalletProps {
             ],
           },
           ...connectorOptions,
+          projectId,
           showQrModal: true,
         },
       });

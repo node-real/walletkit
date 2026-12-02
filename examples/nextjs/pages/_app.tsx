@@ -17,17 +17,21 @@ import {
   walletConnect,
 } from '@node-real/walletkit/wallets';
 
+const walletConnectProjectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID?.trim();
+
 const config = createConfig(
   getDefaultConfig({
     autoConnect: true,
     appName: 'WalletKit',
-
-    // WalletConnect 2.0 requires a projectId which you can create quickly
-    // and easily for free over at WalletConnect Cloud https://cloud.walletconnect.com/sign-in
-    walletConnectProjectId: 'e68a1816d39726c2afabf05661a32767',
+    walletConnectProjectId,
 
     chains,
-    connectors: [binanceWeb3Wallet(), trustWallet(), metaMask(), walletConnect()],
+    connectors: [
+      binanceWeb3Wallet(),
+      trustWallet(),
+      metaMask(),
+      ...(walletConnectProjectId ? [walletConnect()] : []),
+    ],
   }),
 );
 

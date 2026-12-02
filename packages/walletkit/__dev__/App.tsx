@@ -28,10 +28,13 @@ import { SwitchNetworkModal } from '@/components/SwitchNetworkModal';
 
 new VConsole();
 
+const walletConnectProjectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID?.trim();
+
 const config = createConfig(
   getDefaultConfig({
     autoConnect: true,
     appName: 'WalletKit',
+    walletConnectProjectId,
     chains,
     connectors: [
       binanceWeb3Wallet(),
@@ -47,7 +50,7 @@ const config = createConfig(
           delayTime: 2000,
         },
       }),
-      walletConnect(),
+      ...(walletConnectProjectId ? [walletConnect()] : []),
       mathWallet(),
     ],
   }),

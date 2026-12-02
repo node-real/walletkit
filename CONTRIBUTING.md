@@ -27,7 +27,18 @@ pnpm install
 pnpm dev
 ```
 
-In default, this will run a [test example](./packages/walletkit/test) under walletkit package, you can use this example for development and debugging. Any changes in `packages/walletkit` will trigger a refresh.
+This starts the [SDK development app](./packages/walletkit/__dev__), which refreshes when the SDK changes.
+
+To enable WalletConnect, set your project ID in a local environment file before starting or building the app.
+
+| App                 | File                                    | Variable                              |
+| ------------------- | --------------------------------------- | ------------------------------------- |
+| Next.js example     | `examples/nextjs/.env.local`           | `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` |
+| Vite example        | `examples/vite/.env.local`             | `VITE_WALLETCONNECT_PROJECT_ID`        |
+| Docs Playground     | `website/.env.local`                   | `VITE_WALLETCONNECT_PROJECT_ID`        |
+| SDK development app | `packages/walletkit/__dev__/.env.local` | `VITE_WALLETCONNECT_PROJECT_ID`        |
+
+Apps using the SDK pass their project ID as `walletConnectProjectId` to `getDefaultConfig`.
 
 ## Coding standards
 
