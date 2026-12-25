@@ -4,7 +4,7 @@ import { useWalletKitModal } from './WalletKitModalProvider/context';
 import { useWalletKitContext } from '../WalletKitProvider/context';
 import { Navbar } from '../Navbar';
 import { routes } from '../RouteProvider';
-import { IOSSecurityNotice } from './IOSSecurityNotice';
+import { IOSSecurityChecking, IOSSecurityNotice } from './IOSSecurityNotice';
 
 export function WalletKitModal() {
   const { options } = useWalletKitContext();
@@ -21,11 +21,15 @@ export function WalletKitModal() {
       closeOnOverlayClick={options.closeModalOnOverlayClick}
     >
       <Navbar onClose={onClose} />
-      {route === routes.CONNECTORS && iosRisk !== null
-        ? iosRisk && (
-            <IOSSecurityNotice risk={iosRisk} onContinue={acknowledgeIOSRisk} onCancel={onClose} />
-          )
-        : page}
+      {route === routes.CONNECTORS && iosRisk !== null ? (
+        iosRisk ? (
+          <IOSSecurityNotice risk={iosRisk} onContinue={acknowledgeIOSRisk} onCancel={onClose} />
+        ) : (
+          <IOSSecurityChecking />
+        )
+      ) : (
+        page
+      )}
     </Modal>
   );
 }

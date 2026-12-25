@@ -15,6 +15,7 @@ import {
   clsCancel,
   clsCheckbox,
   clsCheckboxInput,
+  clsChecking,
   clsContinue,
   clsHeader,
   clsIcon,
@@ -45,12 +46,22 @@ export function IOSSecurityNotice({ risk, onContinue, onCancel }: IOSSecurityNot
       <ModalBody className={clsBody} lang="en">
         <Box className={clsRiskPanel}>
           <Text className={clsRiskCopy}>
-            Your device is running{' '}
-            <strong>
-              {risk.platform} {risk.version}
-            </strong>
-            , which has known security vulnerabilities. Install the latest {risk.platform} update
-            available for your device to help keep your device and wallet secure.
+            {risk.inferredFromSafari ? (
+              <>
+                <strong>Safari {risk.version}</strong> suggests your device may be missing a
+                security update.
+              </>
+            ) : (
+              <>
+                Your device is running{' '}
+                <strong>
+                  {risk.platform} {risk.version}
+                </strong>
+                , which has known security vulnerabilities.
+              </>
+            )}{' '}
+            Install the latest {risk.platform} update available for your device to help keep your
+            device and wallet secure.
           </Text>
           <Link
             className={clsLink}
@@ -88,5 +99,14 @@ export function IOSSecurityNotice({ risk, onContinue, onCancel }: IOSSecurityNot
         </ModalFooter>
       </ModalBody>
     </>
+  );
+}
+
+// Shown briefly while the security policy loads, so wallets cannot be selected yet.
+export function IOSSecurityChecking() {
+  return (
+    <Box className={clsChecking} role="status" aria-live="polite" lang="en">
+      Checking device security…
+    </Box>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/base/components/Button';
 import { ModalContent } from '@/base/components/Modal/ModalContent';
 import { Connectors } from '../WalletKitModal/Connectors';
@@ -6,7 +6,7 @@ import { cx } from '@/base/utils/css';
 import { clsModal, clsContent } from './style.css';
 import { Box, BoxProps } from '@/base/components/Box';
 import { WalletKitModal } from '../WalletKitModal';
-import { IOSSecurityNotice } from '../WalletKitModal/IOSSecurityNotice';
+import { IOSSecurityChecking, IOSSecurityNotice } from '../WalletKitModal/IOSSecurityNotice';
 import { useWalletKitModal } from '../WalletKitModal/WalletKitModalProvider/context';
 import { clsWalletkitButton } from '../WalletKitButton/ConnectButton/styles.css';
 
@@ -14,6 +14,14 @@ export function WalletKitEmbeddedModal(props: BoxProps) {
   const { className, ...restProps } = props;
   const { iosRisk, checkIOSRisk, acknowledgeIOSRisk } = useWalletKitModal();
   const [isRiskNoticeDismissed, setIsRiskNoticeDismissed] = useState(false);
+
+  // The first display counts as the first connection attempt, so check only once here.
+  const hasChecked = useRef(false);
+  useEffect(() => {
+    if (hasChecked.current) return;
+    hasChecked.current = true;
+    checkIOSRisk();
+  }, [checkIOSRisk]);
 
   let content;
   if (iosRisk === null) {
@@ -39,6 +47,8 @@ export function WalletKitEmbeddedModal(props: BoxProps) {
         onCancel={() => setIsRiskNoticeDismissed(true)}
       />
     );
+  } else {
+    content = <IOSSecurityChecking />;
   }
 
   return (
