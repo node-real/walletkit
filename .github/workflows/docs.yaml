@@ -6,6 +6,9 @@ on:
       - alpha
       - dev
 
+permissions:
+  contents: write
+
 jobs:
   release:
     name: deploy docs
