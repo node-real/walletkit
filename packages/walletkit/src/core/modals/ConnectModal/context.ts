@@ -20,6 +20,8 @@ export interface ConnectModalOpenParams {
 export interface ConnectModalContextProps {
   isOpen: boolean;
   iosRisk: IOSRisk | null;
+  // True while the iOS security policy for the current attempt is being resolved.
+  isCheckingIOSRisk: boolean;
   acknowledgeIOSRisk: () => void;
   onClose: () => void;
   onOpen: (params?: ConnectModalOpenParams) => void;

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "version": 4,
+  "updatedAt": "2026-12-25",
+  "rules": [
+    {
+      "id": "coruna",
+      "revision": 1,
+      "name": "Coruna",
+      "category": "wallet-theft",
+      "action": "warn",
+      "cves": [
+        "CVE-2020-27932",
+        "CVE-2020-27950",
+        "CVE-2021-30952",
+        "CVE-2022-48503",
+        "CVE-2023-32409",
+        "CVE-2023-32434",
+        "CVE-2023-38606",
+        "CVE-2023-41974",
+        "CVE-2023-43000",
+        "CVE-2024-23222",
+        "CVE-2024-23225",
+        "CVE-2024-23296"
+      ],
+      "affected": [
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "13.0.0",
+          "until": "15.8.7"
+        },
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "16.0.0",
+          "until": "16.7.15"
+        },
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "17.0.0",
+          "until": "17.3.0"
+        }
+      ],
+      "references": [
+        "https://support.apple.com/en-us/126776",
+        "https://cloud.google.com/blog/topics/threat-intelligence/coruna-powerful-ios-exploit-kit"
+      ]
+    },
+    {
+      "id": "darksword",
+      "revision": 1,
+      "name": "DarkSword",
+      "category": "device-compromise",
+      "action": "warn",
+      "cves": [
+        "CVE-2025-14174",
+        "CVE-2025-31277",
+        "CVE-2025-43510",
+        "CVE-2025-43520",
+        "CVE-2025-43529",
+        "CVE-2026-20700"
+      ],
+      "affected": [
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "18.4.0",
+          "until": "18.7.1"
+        }
+      ],
+      "references": [
+        "https://support.apple.com/en-us/126776",
+        "https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain"
+      ]
+    },
+    {
+      "id": "cve-2026-114015",
+      "revision": 1,
+      "name": "BoringSSL certificate validation",
+      "category": "network-interception",
+      "action": "warn",
+      "cves": [
+        "CVE-2026-114015"
+      ],
+      "affected": [
+        {
+          "platforms": [
+            "iPadOS"
+          ],
+          "from": "17.0.0",
+          "until": "17.7.12"
+        },
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "18.0.0",
+          "until": "18.7.13"
+        },
+        {
+          "platforms": [
+            "iPadOS"
+          ],
+          "from": "26.0.0",
+          "until": "26.7.5"
+        },
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "27.0.0",
+          "until": "27.3.1"
+        }
+      ],
+      "references": [
+        "https://support.apple.com/en-us/150284",
+        "https://support.apple.com/en-us/150283",
+        "https://support.apple.com/en-us/150282",
+        "https://support.apple.com/en-us/150281"
+      ]
+    },
+    {
+      "id": "cve-2026-145459",
+      "revision": 1,
+      "name": "MobileBackup arbitrary code execution",
+      "category": "code-execution",
+      "action": "warn",
+      "cves": [
+        "CVE-2026-145459"
+      ],
+      "affected": [
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "27.0.0",
+          "until": "27.3.1"
+        }
+      ],
+      "references": [
+        "https://support.apple.com/en-us/150281"
+      ]
+    },
+    {
+      "id": "cve-2026-145443",
+      "revision": 1,
+      "name": "WebKit Private Relay IP disclosure",
+      "category": "privacy",
+      "action": "record-only",
+      "cves": [
+        "CVE-2026-145443"
+      ],
+      "affected": [
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "27.0.0",
+          "until": "27.3.1"
+        }
+      ],
+      "references": [
+        "https://support.apple.com/en-us/150281"
+      ]
+    },
+    {
+      "id": "test-only-27-4",
+      "revision": 1,
+      "name": "Test-only 27.4.0 warning",
+      "category": "test-only",
+      "action": "warn",
+      "cves": [],
+      "affected": [
+        {
+          "platforms": [
+            "iOS",
+            "iPadOS"
+          ],
+          "from": "27.4.0",
+          "until": "27.4.1"
+        }
+      ],
+      "references": [
+        "https://support.apple.com/en-us/118575"
+      ]
+    }
+  ]
+}

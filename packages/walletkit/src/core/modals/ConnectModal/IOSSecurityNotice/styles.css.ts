@@ -116,3 +116,16 @@ export const clsContinue = style([
     },
   },
 ]);
+
+export const clsChecking = style({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: 16,
+  marginTop: 20,
+  minHeight: 160,
+  justifyContent: 'center',
+  color: cssVar('textSecondary'),
+  fontSize: 14,
+  lineHeight: '17px',
+});
