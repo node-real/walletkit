@@ -94,12 +94,48 @@ export default function App({ Component, pageProps }: AppProps) {
 
 WalletKit shows a warning before wallet selection when the iOS or iPadOS version
 reported by Safari matches its risk rules. If Safari omits the patch number, the
-warning appears only when the whole reported version series is affected. An
-acknowledgement applies to the reported system version and the current policy
-for the rest of the browser tab's session.
+warning appears only when the whole reported version series is affected.
+
+When mobile Safari 26 or 27 reports a frozen 18.6 or 18.7 system version,
+WalletKit uses the Safari major and minor version as an estimate and says the
+device may be missing an update. For example, Safari 27.3 alone cannot
+distinguish an unpatched device from one running 27.3.1, so it does not trigger
+a warning. Not every historical or future user agent can be identified.
+
+#### Risk rules
+
+The rules are published by NodeReal and fetched from
+`https://www.nodereal.io/static/walletkit/security/ios-v1.json`:
+
+- The request is made only when a supported mobile Safari opens the wallet
+  selection screen (including the first display of `EmbeddedConnectModal`). It
+  is not made on page load, during server-side rendering, in other browsers, or
+  when the warning is disabled.
+- It is a plain `GET` with no cookies, referrer, query parameters, wallet
+  addresses or other identifiers. Rules only decide whether to warn; they
+  cannot change wallets, chains, links or copy.
+- The modal shows a short checking state for at most 1 second. A valid policy
+  is cached in memory for 5 minutes from validation and shared by all
+  connections on the page.
+- If the request fails, times out, exceeds 64 KiB or does not pass schema
+  validation, WalletKit uses the rules bundled with the SDK for that
+  connection and tries the network again next time. A failed request never
+  skips the warning.
+
+If your site sets a Content Security Policy, allow the rules host in
+`connect-src`:
+
+```
+Content-Security-Policy: connect-src 'self' https://www.nodereal.io;
+```
+
+An acknowledgement applies to the detected version and the policy version that
+produced the warning for the rest of the browser tab's session. A new policy
+version asks again.
 
 The warning is enabled by default. To disable it, set `options.iosSecurityWarning` to `false`
-in the configuration passed to `WalletKitProvider`.
+in the configuration passed to `WalletKitProvider`. This also disables the
+bundled rules and the network request.
 
 ## Contributing
 

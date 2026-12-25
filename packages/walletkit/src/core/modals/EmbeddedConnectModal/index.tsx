@@ -10,12 +10,13 @@ import { useEffect, useState } from 'react';
 import { useConnectModal } from '../ConnectModal/context';
 import { ViewRoutes } from '../../providers/RouteProvider';
 import { IOSSecurityNotice } from '../ConnectModal/IOSSecurityNotice';
+import { IOSSecurityChecking } from '../ConnectModal/IOSSecurityNotice/IOSSecurityChecking';
 
 export function EmbeddedConnectModal(props: BoxProps) {
   const { className, ...restProps } = props;
   const { view, back, history, route } = useRouter();
 
-  const { onOpen, iosRisk, acknowledgeIOSRisk } = useConnectModal();
+  const { onOpen, iosRisk, isCheckingIOSRisk, acknowledgeIOSRisk } = useConnectModal();
   const [isRiskNoticeDismissed, setIsRiskNoticeDismissed] = useState(false);
 
   useEffect(() => {
@@ -41,7 +42,9 @@ export function EmbeddedConnectModal(props: BoxProps) {
       ) : (
         <ModalContent className={clsContent} {...restProps}>
           <Navbar showBack={history.length > 1} showClose={false} onBack={back} />
-          {route === ViewRoutes.HOME && iosRisk ? (
+          {route === ViewRoutes.HOME && isCheckingIOSRisk ? (
+            <IOSSecurityChecking />
+          ) : route === ViewRoutes.HOME && iosRisk ? (
             <IOSSecurityNotice
               risk={iosRisk}
               onContinue={acknowledgeIOSRisk}

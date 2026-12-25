@@ -1,14 +1,21 @@
 import { useWalletKit } from '@/core/providers/WalletKitProvider/context';
 import { ViewRoutes } from '../../providers/RouteProvider';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ConnectModalContext, ConnectModalOpenParams } from './context';
 import { useDisclosure } from '@/core/base/hooks/useDisclosure';
 import { useRouter } from '../../providers/RouteProvider/context';
-import { detectIOSRisk, IOS_RISK_POLICY_VERSION, type IOSRisk } from './iosRisk';
+import {
+  iosRiskAcknowledgementKey,
+  matchIOSRisk,
+  parseIOSUserAgent,
+  type IOSRisk,
+} from './iosPolicy';
+import { loadIOSPolicy } from './loadIOSPolicy';
 
-function acknowledgementKey(risk: IOSRisk) {
-  return `walletkit:ios-security:${IOS_RISK_POLICY_VERSION}:${risk.platform}:${risk.version}`;
-}
+// Internal state while the policy for the current attempt is being resolved.
+const CHECKING = 'checking';
+
+type IOSRiskState = IOSRisk | null | typeof CHECKING;
 
 export interface ConnectModalProviderProps {
   children: React.ReactNode;
@@ -20,25 +27,75 @@ export function ConnectModalProvider(props: ConnectModalProviderProps) {
   const { setAction, evmConfig, tronConfig, options } = useWalletKit();
   const { isOpen, onClose, onOpen } = useDisclosure();
   const router = useRouter();
-  const [iosRisk, setIOSRisk] = useState<IOSRisk | null>(null);
+  const [iosRiskState, setIOSRiskState] = useState<IOSRiskState>(null);
   const acknowledged = useRef(new Set<string>());
+  // Each check gets a new id. Callbacks from an older id are ignored.
+  const attemptId = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      attemptId.current += 1;
+    };
+  }, []);
 
   const value = useMemo(() => {
+    const isWarningDisabled = options.iosSecurityWarning === false;
+    const iosRisk = isWarningDisabled || iosRiskState === CHECKING ? null : iosRiskState;
+
+    function isAcknowledged(risk: IOSRisk) {
+      const key = iosRiskAcknowledgementKey(risk);
+      try {
+        if (window.sessionStorage.getItem(key) === '1') acknowledged.current.add(key);
+      } catch {
+        // A blocked storage API must not stop the wallet selection flow.
+      }
+      return acknowledged.current.has(key);
+    }
+
+    function startIOSRiskCheck() {
+      const id = ++attemptId.current;
+      const device =
+        options.iosSecurityWarning !== false && typeof navigator !== 'undefined'
+          ? parseIOSUserAgent(navigator.userAgent)
+          : null;
+
+      // Only supported mobile Safari requests the policy.
+      if (!device) {
+        setIOSRiskState(null);
+        return;
+      }
+
+      setIOSRiskState(CHECKING);
+      loadIOSPolicy().then(({ policy }) => {
+        if (id !== attemptId.current) return;
+        const risk = matchIOSRisk(device, policy);
+        setIOSRiskState(risk && !isAcknowledged(risk) ? risk : null);
+      });
+    }
+
+    function cancelIOSRiskCheck() {
+      attemptId.current += 1;
+      setIOSRiskState((state) => (state === CHECKING ? null : state));
+    }
+
     return {
       isOpen,
-      iosRisk: options.iosSecurityWarning === false ? null : iosRisk,
+      iosRisk,
+      isCheckingIOSRisk: !isWarningDisabled && iosRiskState === CHECKING,
       acknowledgeIOSRisk() {
         if (!iosRisk) return;
-        const key = acknowledgementKey(iosRisk);
+        const key = iosRiskAcknowledgementKey(iosRisk);
         acknowledged.current.add(key);
         try {
           window.sessionStorage.setItem(key, '1');
         } catch {
           // The acknowledgement still applies for this provider instance.
         }
-        setIOSRisk(null);
+        setIOSRiskState(null);
       },
       onClose() {
+        // Keep the current view while the modal fades out, but drop pending results.
+        attemptId.current += 1;
         onClose();
         setTimeout(() => {
           router.reset();
@@ -47,20 +104,9 @@ export function ConnectModalProvider(props: ConnectModalProviderProps) {
       onOpen(params: ConnectModalOpenParams = {}) {
         const route = params.viewRoute ?? ViewRoutes.HOME;
         if (route === ViewRoutes.HOME) {
-          let risk =
-            options.iosSecurityWarning !== false && typeof navigator !== 'undefined'
-              ? detectIOSRisk(navigator.userAgent)
-              : null;
-          if (risk) {
-            const key = acknowledgementKey(risk);
-            try {
-              if (window.sessionStorage.getItem(key) === '1') acknowledged.current.add(key);
-            } catch {
-              // A blocked storage API must not stop the wallet selection flow.
-            }
-            if (acknowledged.current.has(key)) risk = null;
-          }
-          setIOSRisk(risk);
+          startIOSRiskCheck();
+        } else {
+          cancelIOSRiskCheck();
         }
 
         router.push(route);
@@ -84,7 +130,7 @@ export function ConnectModalProvider(props: ConnectModalProviderProps) {
         onOpen();
       },
     };
-  }, [evmConfig, iosRisk, isOpen, onClose, onOpen, options, router, setAction, tronConfig]);
+  }, [evmConfig, iosRiskState, isOpen, onClose, onOpen, options, router, setAction, tronConfig]);
 
   return <ConnectModalContext.Provider value={value}>{children}</ConnectModalContext.Provider>;
 }

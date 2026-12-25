@@ -508,6 +508,7 @@ export interface WalletKitConfig {
     useGridLayoutOnMobile?: boolean;
 
     // Ask affected iOS users to acknowledge the risk before choosing a wallet. Defaults to true.
+    // Rules are fetched from www.nodereal.io on mobile Safari, with a bundled fallback.
     iosSecurityWarning?: boolean;
 
     hideNoWalletCTA?: boolean;
