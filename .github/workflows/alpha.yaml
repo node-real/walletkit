@@ -6,6 +6,10 @@ on:
       - 0.x-alpha
       - 1.x-alpha
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   release:
     name: release
