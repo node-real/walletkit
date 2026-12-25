@@ -32,7 +32,8 @@
   "scripts": {
     "dev": "vite __dev__ --config vite.config.ts --port 3332 --host 0.0.0.0 --open",
     "build:watch": "vite build --watch --emptyOutDir=false",
-    "build": "vite build"
+    "build": "vite build",
+    "test:ios": "node test/ios/run.mjs"
   },
   "peerDependencies": {
     "react": ">=17",
@@ -58,6 +59,8 @@
     "wagmi": "^1.4.7"
   },
   "dependencies": {
-    "qrcode": "^1.5.3"
+    "compare-versions": "6.1.1",
+    "qrcode": "^1.5.3",
+    "zod": "^3.25.76"
   }
 }

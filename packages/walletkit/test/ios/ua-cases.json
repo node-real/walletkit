@@ -1,0 +1,415 @@
+[
+  {
+    "id": "iOS-12.5.7-safari-12.5",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 12_5_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.5 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-13.0.0-safari-13.0",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "13.0.0"
+    }
+  },
+  {
+    "id": "iOS-15.8.6-safari-15.8",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.8 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "15.8.6"
+    }
+  },
+  {
+    "id": "iOS-15.8.7-safari-15.8",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.8 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-16.7.14-safari-16.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7_14 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "16.7.14"
+    }
+  },
+  {
+    "id": "iOS-16.7.15-safari-16.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_7_15 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-17.2.1-safari-17.2",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "17.2.1"
+    }
+  },
+  {
+    "id": "iOS-17.3.0-safari-17.3",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_3_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-17.7.11-safari-17.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_7_11 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-17.7.12-safari-17.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_7_12 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-18.0.0-safari-18.0",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "18.0.0"
+    }
+  },
+  {
+    "id": "iOS-18.4.0-safari-18.4",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_4_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.4 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "18.4.0"
+    }
+  },
+  {
+    "id": "iOS-18.7.1-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "18.7.1"
+    }
+  },
+  {
+    "id": "iOS-18.7.9-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_9 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "18.7.9"
+    }
+  },
+  {
+    "id": "iOS-18.7.12-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_12 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "18.7.12"
+    }
+  },
+  {
+    "id": "iOS-18.7.13-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_13 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-26.7.4-safari-26.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_7_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-26.7.5-safari-26.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_7_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-27.0.0-safari-27.0",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "27.0.0"
+    }
+  },
+  {
+    "id": "iOS-27.3.0-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_3_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "27.3.0"
+    }
+  },
+  {
+    "id": "iOS-27.3.1-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-27.4.0-safari-27.4",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_4_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.4 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-18.6-safari-18.6",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "18.6"
+    }
+  },
+  {
+    "id": "iOS-18.7-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-27.3-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-18.6-safari-26.6",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-18.6-safari-26.7",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-18.6-safari-27.2",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iOS",
+      "version": "27.2",
+      "inferredFromSafari": true
+    }
+  },
+  {
+    "id": "iOS-18.6-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iOS-18.6-safari-27.3.1",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-12.5.7-safari-12.5",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 12_5_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.5 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-13.0.0-safari-13.0",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 13_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "13.0.0"
+    }
+  },
+  {
+    "id": "iPadOS-15.8.6-safari-15.8",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 15_8_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.8 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "15.8.6"
+    }
+  },
+  {
+    "id": "iPadOS-15.8.7-safari-15.8",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 15_8_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.8 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-16.7.14-safari-16.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 16_7_14 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "16.7.14"
+    }
+  },
+  {
+    "id": "iPadOS-16.7.15-safari-16.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 16_7_15 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-17.2.1-safari-17.2",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "17.2.1"
+    }
+  },
+  {
+    "id": "iPadOS-17.3.0-safari-17.3",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_3_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "17.3.0"
+    }
+  },
+  {
+    "id": "iPadOS-17.7.11-safari-17.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_7_11 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "17.7.11"
+    }
+  },
+  {
+    "id": "iPadOS-17.7.12-safari-17.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_7_12 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-18.0.0-safari-18.0",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "18.0.0"
+    }
+  },
+  {
+    "id": "iPadOS-18.4.0-safari-18.4",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_4_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.4 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "18.4.0"
+    }
+  },
+  {
+    "id": "iPadOS-18.7.1-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_7_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "18.7.1"
+    }
+  },
+  {
+    "id": "iPadOS-18.7.9-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_7_9 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "18.7.9"
+    }
+  },
+  {
+    "id": "iPadOS-18.7.12-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_7_12 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "18.7.12"
+    }
+  },
+  {
+    "id": "iPadOS-18.7.13-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_7_13 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-26.7.4-safari-26.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 26_7_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.7 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "26.7.4"
+    }
+  },
+  {
+    "id": "iPadOS-26.7.5-safari-26.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 26_7_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-27.0.0-safari-27.0",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 27_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "27.0.0"
+    }
+  },
+  {
+    "id": "iPadOS-27.3.0-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 27_3_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "27.3.0"
+    }
+  },
+  {
+    "id": "iPadOS-27.3.1-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 27_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-27.4.0-safari-27.4",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 27_4_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.4 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-18.6-safari-18.6",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "18.6"
+    }
+  },
+  {
+    "id": "iPadOS-18.7-safari-18.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-27.3-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 27_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-18.6-safari-26.6",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "26.6",
+      "inferredFromSafari": true
+    }
+  },
+  {
+    "id": "iPadOS-18.6-safari-26.7",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.7 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-18.6-safari-27.2",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "expected": {
+      "platform": "iPadOS",
+      "version": "27.2",
+      "inferredFromSafari": true
+    }
+  },
+  {
+    "id": "iPadOS-18.6-safari-27.3",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "iPadOS-18.6-safari-27.3.1",
+    "userAgent": "Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "empty",
+    "userAgent": "",
+    "expected": null
+  },
+  {
+    "id": "ios-chrome",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/135.0.0.0 Mobile/15E148 Safari/604.1",
+    "expected": null
+  },
+  {
+    "id": "desktop",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15",
+    "expected": null
+  },
+  {
+    "id": "mismatch",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    "expected": null
+  }
+]

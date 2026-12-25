@@ -1,68 +1,86 @@
-type Version = readonly [major: number, minor: number, patch: number];
+import { compare } from 'compare-versions';
+import type { IOSPlatform, IOSPolicy } from './iosPolicy';
 
-export interface IOSRisk {
+export interface IOSDevice {
+  platform: IOSPlatform;
+  // M.m when the patch is unknown, otherwise M.m.p.
   version: string;
-  platform: 'iOS' | 'iPadOS';
+  inferredFromSafari?: boolean;
 }
 
-// Bump this when the risk ranges or acknowledgement change.
-export const IOS_RISK_POLICY_VERSION = 2;
-
-// Lower bounds are inclusive and upper bounds are exclusive. The iOS 15 and 16
-// upper bounds account for Apple's Coruna backports. 18.7.0 is the DarkSword
-// cutoff for this warning policy.
-// https://support.apple.com/en-us/126776
-const riskRanges: ReadonlyArray<readonly [Version, Version]> = [
-  [
-    [13, 0, 0],
-    [15, 8, 7],
-  ],
-  [
-    [16, 0, 0],
-    [16, 7, 15],
-  ],
-  [
-    [17, 0, 0],
-    [17, 3, 0],
-  ],
-  [
-    [18, 4, 0],
-    [18, 7, 1],
-  ],
-];
-
-function compareVersions(a: Version, b: Version) {
-  return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+export interface IOSRisk extends IOSDevice {
+  // The version of the policy that produced this warning.
+  policyVersion: number;
 }
 
-export function detectIOSRisk(userAgent: string): IOSRisk | null {
-  const device = userAgent.match(
-    /^Mozilla\/5\.0 \((iPhone; CPU iPhone OS|iPad; CPU OS) (\d{1,2})_(\d{1,2})(?:_(\d{1,2}))? like Mac OS X\) AppleWebKit\/[\d.]+ \(KHTML, like Gecko\) Version\/(\d{1,2})(?:\.\d+)+ Mobile\/\w+ Safari\/[\d.]+$/,
-  );
+const SAFARI_USER_AGENT =
+  /^Mozilla\/5\.0 \((iPhone; CPU iPhone OS|iPad; CPU OS) (\d{1,2})_(\d{1,2})(?:_(\d{1,2}))? like Mac OS X\) AppleWebKit\/[\d.]+ \(KHTML, like Gecko\) Version\/(\d{1,2})\.(\d{1,2})(?:\.\d+)* Mobile\/\w+ Safari\/[\d.]+$/;
+
+/**
+ * Reads the system version from a supported mobile Safari user agent. Returns
+ * null for other browsers, which never trigger a policy request.
+ */
+export function parseIOSDevice(userAgent: string): IOSDevice | null {
+  const device = userAgent.match(SAFARI_USER_AGENT);
   if (!device) return null;
 
-  const [, platformToken, majorText, minorText, patchText, safariMajor] = device;
-  const major = Number(majorText);
-  const minor = Number(minorText);
-  const hasPatch = patchText !== undefined;
-  const version: Version = [major, minor, Number(patchText ?? 0)];
+  const [, platformToken, majorText, minorText, patchText, safariMajor, safariMinor] = device;
+  const platform: IOSPlatform = platformToken.startsWith('iPad') ? 'iPadOS' : 'iOS';
 
-  // Safari 26 can report a frozen 18.x OS token. The browser's own Version/
-  // token still distinguishes it from Safari on iOS 18.
+  // Safari 26+ freezes the OS token at 18.6 or 18.7. Infer only the major and
+  // minor version. A browser patch cannot establish the OS patch.
   // https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#update-to-ua-string
-  if (Number(safariMajor) !== major) return null;
+  const inferredFromSafari =
+    (safariMajor === '26' || safariMajor === '27') &&
+    majorText === '18' &&
+    (minorText === '6' || minorText === '7');
+  // Any other disagreement between the OS and Safari versions is not trusted.
+  if (!inferredFromSafari && safariMajor !== majorText) return null;
 
-  // With no patch number, the next minor version is the exclusive end of the reported series.
-  const nextMinor: Version = [major, minor + 1, 0];
-  const isAffected = riskRanges.some(
-    ([from, until]) =>
-      compareVersions(version, from) >= 0 &&
-      (hasPatch ? compareVersions(version, until) < 0 : compareVersions(nextMinor, until) <= 0),
+  const major = Number(safariMajor);
+  const minor = Number(inferredFromSafari ? safariMinor : minorText);
+  const series = `${major}.${minor}`;
+  const hasPatch = !inferredFromSafari && patchText !== undefined;
+
+  return {
+    platform,
+    version: hasPatch ? `${series}.${Number(patchText)}` : series,
+    ...(inferredFromSafari && { inferredFromSafari }),
+  };
+}
+
+/**
+ * Matches a device against one policy. Exact versions use [from, until). A
+ * version without a patch is the series [M.m.0, M.(m+1).0), which must fall
+ * entirely inside a single warning range.
+ */
+export function matchIOSRisk(device: IOSDevice, policy: IOSPolicy): IOSRisk | null {
+  const parts = device.version.split('.').map(Number);
+  const isSeries = parts.length === 2;
+  const start = isSeries ? `${parts[0]}.${parts[1]}.0` : device.version;
+  const end = `${parts[0]}.${parts[1] + 1}.0`;
+
+  const isAffected = policy.rules.some(
+    (rule) =>
+      rule.action === 'warn' &&
+      rule.affected.some(
+        ({ platforms, from, until }) =>
+          platforms.includes(device.platform) &&
+          compare(start, from, '>=') &&
+          (isSeries ? compare(end, until, '<=') : compare(start, until, '<')),
+      ),
   );
   if (!isAffected) return null;
 
-  return {
-    version: version.slice(0, hasPatch ? 3 : 2).join('.'),
-    platform: platformToken.startsWith('iPad') ? 'iPadOS' : 'iOS',
-  };
+  return { ...device, policyVersion: policy.version };
+}
+
+export function detectIOSRisk(userAgent: string, policy: IOSPolicy): IOSRisk | null {
+  const device = parseIOSDevice(userAgent);
+  return device && matchIOSRisk(device, policy);
+}
+
+/** Identifies one acknowledgement for the policy, platform and reported version shown. */
+export function getIOSRiskAcknowledgementKey(risk: IOSRisk) {
+  return `walletkit:ios-security:${risk.policyVersion}:${risk.platform}:${risk.version}`;
 }

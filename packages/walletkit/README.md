@@ -80,13 +80,39 @@ export default function App() {
 ### iOS security warning
 
 WalletKit shows a warning before wallet selection in both the dialog and embedded
-wallet selector when Safari reports an affected iOS or iPadOS version. If Safari
-omits the patch number, the warning appears only when the whole reported version
-series is affected. An acknowledgement applies to that reported version and
-risk policy for the rest of the browser tab's session.
+wallet selector when mobile Safari reports an iOS or iPadOS version that matches
+its security rules. Other browsers are not checked.
+
+When a supported mobile Safari starts a wallet connection, WalletKit requests the
+current rules from `https://www.nodereal.io/static/walletkit/security/ios-v1.json`.
+The embedded wallet selector checks once when it is first shown. No request is
+made during server-side rendering, when the page loads, or for other browsers.
+If your site sets a Content Security Policy, allow this origin in `connect-src`:
+
+```
+connect-src https://www.nodereal.io
+```
+
+The request sends no cookies, referrer, wallet address or query parameters. It
+waits at most 1 second, including reading the response. A valid response is
+kept in memory for 5 minutes. If the request fails, times out or returns rules
+that fail validation, WalletKit uses the rules bundled with the SDK for that
+attempt, so the warning still works offline. Wallets cannot be selected while
+the check is in progress.
+
+If Safari omits the patch number, the warning appears only when the whole
+reported version series is affected. When mobile Safari 26 or 27 reports a
+frozen 18.6 or 18.7 system version, WalletKit estimates the system version from
+the Safari major and minor version, and warns only when that whole series is
+affected. Not every past iOS or iPadOS release can be identified from the user
+agent.
+
+An acknowledgement applies to that reported version and rules version for the
+rest of the browser tab's session. A newer rules version asks again.
 
 The warning is enabled by default. To disable it, set `iosSecurityWarning: false`
-in the `options` passed to `WalletKitProvider`.
+in the `options` passed to `WalletKitProvider`. This turns off both the remote
+rules request and the bundled warning.
 
 ## Contributing
 

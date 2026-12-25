@@ -5,11 +5,13 @@ import { useWalletKitContext } from '@/components/WalletKitProvider/context';
 import { useRouter } from '@/components/RouteProvider/context';
 import { routes } from '@/components/RouteProvider';
 import { useAccount } from 'wagmi';
-import { detectIOSRisk, IOS_RISK_POLICY_VERSION, type IOSRisk } from '../iosRisk';
-
-function acknowledgementKey(risk: IOSRisk) {
-  return `walletkit:ios-security:${IOS_RISK_POLICY_VERSION}:${risk.platform}:${risk.version}`;
-}
+import {
+  getIOSRiskAcknowledgementKey as acknowledgementKey,
+  matchIOSRisk,
+  parseIOSDevice,
+  type IOSRisk,
+} from '../iosRisk';
+import { loadIOSPolicy } from '../loadIOSPolicy';
 
 export interface WalletKitModalProviderProps {
   children: React.ReactNode;
@@ -22,29 +24,61 @@ export function WalletKitModalProvider(props: WalletKitModalProviderProps) {
   const { isConnected } = useAccount();
   const { isOpen, onClose, onOpen } = useDisclosure();
   const router = useRouter();
+  // undefined while checking, null when connection can continue, otherwise the warning to show.
   const [iosRisk, setIOSRisk] = useState<IOSRisk | null>();
   const acknowledged = useRef<string>();
+  const attempt = useRef(0);
+  const isChecking = useRef(false);
+  // The last settled result, restored when a pending check is abandoned.
+  const settledRisk = useRef<IOSRisk | null>();
+  const isMounted = useRef(false);
+
+  useEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
+
+  const settleIOSRisk = useCallback((risk: IOSRisk | null | undefined) => {
+    isChecking.current = false;
+    settledRisk.current = risk;
+    setIOSRisk(risk);
+  }, []);
 
   const checkIOSRisk = useCallback(() => {
-    let risk =
+    const currentAttempt = ++attempt.current;
+    const device =
       options.iosSecurityWarning !== false && typeof window !== 'undefined'
-        ? detectIOSRisk(window.navigator.userAgent)
+        ? parseIOSDevice(window.navigator.userAgent)
         : null;
 
-    if (risk) {
-      const key = acknowledgementKey(risk);
-      try {
-        if (window.sessionStorage.getItem(key) === '1') acknowledged.current = key;
-      } catch {
-        // Keep using the acknowledgement held by this provider if storage is blocked.
-      }
-      if (acknowledged.current === key) risk = null;
+    // Other browsers continue synchronously and never request the policy.
+    if (!device) {
+      settleIOSRisk(null);
+      return;
     }
 
-    setIOSRisk(risk);
-  }, [options.iosSecurityWarning]);
+    isChecking.current = true;
+    setIOSRisk(undefined);
+    loadIOSPolicy().then((policy) => {
+      // Ignore results for a closed, superseded or unmounted attempt. Disabling the
+      // warning hides any result synchronously through the context value below.
+      if (currentAttempt !== attempt.current || !isMounted.current) return;
 
-  useEffect(checkIOSRisk, [checkIOSRisk]);
+      let risk = matchIOSRisk(device, policy);
+      if (risk) {
+        const key = acknowledgementKey(risk);
+        try {
+          if (window.sessionStorage.getItem(key) === '1') acknowledged.current = key;
+        } catch {
+          // Keep using the acknowledgement held by this provider if storage is blocked.
+        }
+        if (acknowledged.current === key) risk = null;
+      }
+      settleIOSRisk(risk);
+    });
+  }, [options.iosSecurityWarning, settleIOSRisk]);
 
   const value = useMemo(() => {
     return {
@@ -60,9 +94,14 @@ export function WalletKitModalProvider(props: WalletKitModalProviderProps) {
         } catch {
           // The acknowledgement still applies for this provider instance.
         }
-        setIOSRisk(null);
+        settleIOSRisk(null);
       },
       onClose() {
+        // A pending check must not update the dialog after it closes.
+        if (isOpen && isChecking.current) {
+          attempt.current++;
+          settleIOSRisk(settledRisk.current);
+        }
         onClose();
         setTimeout(() => {
           router.reset();
@@ -85,6 +124,7 @@ export function WalletKitModalProvider(props: WalletKitModalProviderProps) {
     options.iosSecurityWarning,
     router,
     setAction,
+    settleIOSRisk,
   ]);
 
   useEffect(() => {
